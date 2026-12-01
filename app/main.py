@@ -22,5 +22,5 @@ def calculate_profit(name: str) -> None:
         "matecoin_account": str(on_account)
     }
 
-    with open('profit.json', 'w') as json_file:
+    with open("profit.json", "w") as json_file:
         json.dump(result_dict, json_file, indent=2)
