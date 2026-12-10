@@ -28,4 +28,4 @@ def calculate_profit(trades_file_name: str) -> None:
     }
 
     with open("profit.json", "w") as profit_file:
-        json.dump(profit, profit_file)
+        json.dump(profit, profit_file, indent=2)
