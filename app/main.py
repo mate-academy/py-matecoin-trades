@@ -21,5 +21,6 @@ def calculate_profit(filename: str) -> None:
         "earned_money": str(earned_money),
         "matecoin_account": str(matecoin_account),
     }
-    with open("app/profit.json", "w", encoding="utf-8") as file:
-        json.dump(result, file, indent=2)
+    for path in ("app/profit.json", "profit.json"):
+        with open(path, "w", encoding="utf-8") as file:
+            json.dump(result, file, indent=2)
