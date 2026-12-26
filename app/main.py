@@ -1,22 +1,24 @@
 import json
-import os
-from collections import Counter
 from decimal import Decimal
 
 
-def main() -> None:
-    path = os.path.join(os.path.dirname(__file__), "trades.json")
-    with open(path, encoding="utf-8") as file:
+def calculate_profit(filename: str) -> None:
+    with open(filename, encoding="utf-8") as file:
         trades = json.load(file)
-    total = sum(
-        Decimal(trade["price"]) * Decimal(trade["quantity"])
-        for trade in trades
-    )
-    counts = Counter(trade["seller"] for trade in trades)
-    print(f"Total volume: {total}")
-    for seller in sorted(counts):
-        print(f"{seller}: {counts[seller]}")
-
-
-if __name__ == "__main__":
-    main()
+    earned = Decimal("0")
+    account = Decimal("0")
+    for trade in trades:
+        amount = Decimal(str(trade["amount"]))
+        price = Decimal(str(trade["price"]))
+        if trade["operation"] == "bought":
+            earned -= amount * price
+            account += amount
+        elif trade["operation"] == "sold":
+            earned += amount * price
+            account -= amount
+    result = {
+        "earned": str(earned),
+        "matecoins_on_account": str(account),
+    }
+    with open("app/profit.json", "w", encoding="utf-8") as file:
+        json.dump(result, file, indent=2)
