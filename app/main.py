@@ -9,11 +9,11 @@ def calculate_profit(filename: str) -> None:
     matecoin_account = Decimal("0")
     for trade in trades:
         price = Decimal(str(trade["matecoin_price"]))
-        if "bought" in trade:
+        if trade.get("bought") is not None:
             bought = Decimal(str(trade["bought"]))
             earned_money -= bought * price
             matecoin_account += bought
-        if "sold" in trade:
+        if trade.get("sold") is not None:
             sold = Decimal(str(trade["sold"]))
             earned_money += sold * price
             matecoin_account -= sold
