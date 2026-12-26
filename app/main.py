@@ -5,20 +5,21 @@ from decimal import Decimal
 def calculate_profit(filename: str) -> None:
     with open(filename, encoding="utf-8") as file:
         trades = json.load(file)
-    earned = Decimal("0")
-    account = Decimal("0")
+    earned_money = Decimal("0")
+    matecoin_account = Decimal("0")
     for trade in trades:
-        amount = Decimal(str(trade["amount"]))
-        price = Decimal(str(trade["price"]))
-        if trade["operation"] == "bought":
-            earned -= amount * price
-            account += amount
-        elif trade["operation"] == "sold":
-            earned += amount * price
-            account -= amount
+        price = Decimal(str(trade["matecoin_price"]))
+        if "bought" in trade:
+            bought = Decimal(str(trade["bought"]))
+            earned_money -= bought * price
+            matecoin_account += bought
+        if "sold" in trade:
+            sold = Decimal(str(trade["sold"]))
+            earned_money += sold * price
+            matecoin_account -= sold
     result = {
-        "earned": str(earned),
-        "matecoins_on_account": str(account),
+        "earned_money": str(earned_money),
+        "matecoin_account": str(matecoin_account),
     }
     with open("app/profit.json", "w", encoding="utf-8") as file:
         json.dump(result, file, indent=2)
