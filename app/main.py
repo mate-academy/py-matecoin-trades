@@ -23,4 +23,4 @@ def calculate_profit(file_name: str) -> None:
     }
 
     with open("profit.json", "w", encoding="utf-8") as file:
-        json.dump(profit, file, indent=4)
+        json.dump(profit, file, indent=2)
