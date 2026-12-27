@@ -24,7 +24,4 @@ def calculate_profit(filename: str) -> None:
         "matecoin_account": str(matecoin_account),
     }
     with open("profit.json", "w") as f:
-        json.dump(profit, f)
-
-
-calculate_profit("app/trades.json")
+        json.dump(profit, f, indent=2)
