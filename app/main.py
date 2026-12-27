@@ -25,3 +25,6 @@ def calculate_profit(filename: str) -> None:
     }
     with open("profit.json", "w") as f:
         json.dump(profit, f)
+
+
+calculate_profit("app/trades.json")
