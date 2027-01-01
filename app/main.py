@@ -2,7 +2,7 @@ import json
 from decimal import Decimal
 
 
-def calculate_profit(file_name: str):
+def calculate_profit(file_name: str) -> None:
     with open(file_name, "r") as f:
         py_file = json.load(f)
         coins = Decimal("0")
