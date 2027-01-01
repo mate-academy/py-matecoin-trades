@@ -1,3 +1,4 @@
+
 import json
 from decimal import Decimal
 
@@ -28,4 +29,4 @@ def calculate_profit(file_name: str) -> None:
     }
 
     with open("profit.json", "w") as file:
-        json.dump(result, file)
+        json.dump(result, file, indent=2)
